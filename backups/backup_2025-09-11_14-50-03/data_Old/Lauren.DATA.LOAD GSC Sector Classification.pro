@@ -1,0 +1,723 @@
+﻿601,100
+602,"Lauren.DATA.LOAD GSC Sector Classification"
+562,"CHARACTERDELIMITED"
+586,"D:\TM1 Servers\AJDOF_Budget\sourcefiles\GSC 25022022.txt"
+585,"D:\TM1 Servers\AJDOF_Budget\sourcefiles\GSC 25022022.txt"
+564,
+565,"dvC=aUfHc42XSu0IRh_T5?Gjtgi3GslXtMFc>Jji[<4;W;gy8GG[B1PE`CCF39b]1W2ZsMl_:e@6ptD[FXCC_Mo6Q]5iu1]vH<obGVmtRJQcD]d9^;>n6?Z6gUvxr2Byj1C6t_RTEODawCGjIJ_Aq@1aj88]4T;=5E\SYjv_j]@iAuM:8DT19YWzN3Fu<siYh]Fkaw3\"
+559,1
+928,0
+593,
+594,
+595,
+597,
+598,
+596,
+800,
+801,
+566,0
+567,"	"
+588,"."
+589,","
+568,""""
+570,
+571,
+569,1
+592,0
+599,1000
+560,0
+561,0
+590,0
+637,0
+577,80
+vDepartmentCode
+vDepartmentNameArabic
+vDepartmentNameEnglish
+vCostCenter
+vCostCenterNameArabic
+vCostCenterNameEnglish
+vMainServiceCode
+vMainServiceCodeNameArabic
+vMainServiceCodeNameEnglish
+vSubServiceCode
+vSubServiceCodeNameArabic
+vSubServiceCodeNameEnglish
+vActivity
+vActivityDescriptionArabic
+vActivityDescriptionEnglish
+vActivityName
+vOrganisationCode
+vMainCode
+vSubCode
+vEnglishName
+vArabicName
+vAjmanPayCode
+vFinanceMemoLineId
+vDepartmentReference
+vAccountNumber
+vAccountName
+vStartDate
+vEndDate
+vTaxCode
+vPreviousFees
+vProgramCode
+vProgramName
+vSectorClassification
+vEconomicClassification
+vPricingCategory
+vCollectionPeriodical
+vGovernmentNaturalState
+vStatus
+vBenificiaryType
+vSourceOfRevenue
+vServiceRequestType
+vAchieveGainsForCustomers
+vHowToProvideTheService
+vNotes
+vEffetcsAndDriversOfActivity
+vSeasonalityOfActivity
+vSeasonalActivityPeriods
+vSeasonalActivityPeriods1
+vActivityPredictionMethod
+vStandardCostM_DirectCost
+vStandardCost_IndirectCost
+vNumberOfTraditionalProcedures
+vNumberOfElectronicProcedures
+vTimeSpentOnActivityM
+vUtilityFactor
+vNotesOnCosting
+vLegislationReference
+vLawItemNo
+vLegislationItemName
+vFixedVariable
+vFeesInLegislation
+vMinValue
+vMaxValue
+vLegislationNumber
+vLegislationYear
+vLegislationSignatureDate
+vLegislationStartDate
+vLegislationEndDate
+vNotesOnLegislation
+vLegislationVersion
+vMotivationalPackagesCode
+vMotiationalPackagesName
+vLegislationNumberMP
+vLegislationYearMP
+vLegislationSignatureDateMP
+vAdjustment
+vStartDateOfPackages
+vEndDateOfPackages
+vPackageNotes
+vPackageVersion
+578,80
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+1
+1
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+1
+1
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+1
+2
+2
+2
+2
+579,80
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+580,80
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+581,80
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+582,85
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=33ColType=827
+VarType=33ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=33ColType=827
+VarType=33ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=33ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+IgnoredInputVarName=vYearVarType=32ColType=1165
+IgnoredInputVarName=vMonthVarType=32ColType=1165
+IgnoredInputVarName=vActualVarType=32ColType=1165
+IgnoredInputVarName=vBudgetVarType=32ColType=1165
+IgnoredInputVarName=vCollectionVarType=32ColType=1165
+603,0
+572,11
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#OldCubeLogChanges = CUBEGETLOGCHANGES('GSC Economic Classification');
+#CUBESETLOGCHANGES('GSC Pricing Category', 0);
+CubeName = 'GSC Sector Classification';
+
+#ViewZeroOut(CubeName, 'ViewZeroOut');
+
+573,3
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+574,136
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+CellPutS(vCostCenter,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Cost Center');
+
+CellPutS(vMainServiceCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Main Service Code');
+
+CellPutS(vSubServiceCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Sub Service Code');
+
+CellPutS(vOrganisationCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Organization Code');
+
+CellPutS(vMainCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Main Code');
+
+CellPutS(vSubCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Sub Code');
+
+CellPutS(vEnglishName,CubeName,vDepartmentCode,vActivity,vSectorClassification,'English Name');
+
+CellPutS(vArabicName,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Arabic Name');
+
+CellPutS(vAjmanPayCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Ajman Pay Code');
+
+CellPutS(vFinanceMemoLineId,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Finance Memo Line ID');
+
+CellPutS(vDepartmentReference,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Department Refrence');
+
+CellPutS(vAccountNumber,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Account Number');
+
+CellPutS(vAccountName,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Account Name');
+
+CellPutS(vStartDate,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Start Date');
+
+CellPutS(vEndDate,CubeName,vDepartmentCode,vActivity,vSectorClassification,'End date');
+
+CellPutS(vTaxCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'TAX Code');
+
+CellPutS(vPreviousFees,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Previous Fees');
+
+CellPutS(vProgramCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Program Code');
+
+CellPutS(vProgramName,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Program Name');
+
+CellPutS(vSectorClassification,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Sector Classification');
+
+CellPutS(vEconomicClassification,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Economic classification');
+
+CellPutS(vCollectionPeriodical,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Collection Periodical');
+
+CellPutS(vGovernmentNaturalState,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Government Natural State');
+
+CellPutS(vStatus,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Status');
+
+CellPutS(vSectorClassification,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Beneficiary Type');
+
+CellPutS(vSourceOfRevenue,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Source Of Revenue');
+
+CellPutS(vServiceRequestType,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Service Request Type');
+
+CellPutS(vAchieveGainsForCustomers,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Achieve Gains For Customers');
+
+CellPutS(vHowToProvideTheService,CubeName,vDepartmentCode,vActivity,vSectorClassification,'How To Provide The Service');
+
+CellPutS(vNotes,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Notes');
+
+CellPutS(vEffetcsAndDriversOfActivity,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Effects and drivers of activity');
+
+CellPutS(vSeasonalityOfActivity,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Effects and drivers of activity');
+
+CellPutS(vSeasonalActivityPeriods,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Seasonal activity periods');
+
+CellPutS(vSeasonalActivityPeriods1,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Seasonal activity periods');
+
+CellPutS(vActivityPredictionMethod,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Activity prediction method');
+
+CellPutn(vStandardCostM_DirectCost,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Standard cost_M_direct costs');
+
+CellPutN(vStandardCost_IndirectCost,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Standard cost_M_indirect costs');
+
+CellPutS(vNumberOfTraditionalProcedures,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Number of traditional procedures');
+
+CellPutS(vNumberOfElectronicProcedures,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Number of electronic procedures');
+
+CellPutS(vTimeSpentOnActivityM,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Time spent on activity_M');
+
+CellPutS(vUtilityFactor,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Utility factor');
+
+CellPutS(vNotesOnCosting,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Notes on costing');
+
+CellPutS(vLegislationReference,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Reference');
+
+CellPutS(vLawItemNo,CubeName,vDepartmentCode,vActivity,vSectorClassification,'LAW_ITEM_NO');
+
+CellPutS(vLegislationItemName,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Item Name');
+
+CellPutS(vFixedVariable,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Fixed / Variable');
+
+CellPutS(vFeesInLegislation,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Fees In Legislation');
+
+CellPutN(vMinValue,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Min Value');
+
+CellPutN(vMaxValue,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Max Value');
+
+CellPutS(vLegislationNumber,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Number_LI');
+
+CellPutS(vLegislationYear,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Year_LI');
+
+CellPutS(vLegislationSignatureDate,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Signatue Date_LI');
+
+CellPutS(vLegislationStartDate,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Start Date');
+
+CellPutS(vLegislationEndDate,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation End Date');
+
+CellPutS(vNotesOnLegislation,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Notes On Legislation');
+
+CellPutS(vLegislationVersion,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation version');
+
+CellPutS(vMotivationalPackagesCode,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Motivational packages code');
+
+CellPutS(vMotiationalPackagesName,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Motivational packages');
+
+CellPutS(vLegislationNumberMP,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Number_MP');
+
+CellPutS(vLegislationYearMP,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Year_MP');
+
+CellPutS(vLegislationSignatureDateMP,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Legislation Signatue Date_MP');
+
+CellPutn(vAdjustment,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Adjustment');
+
+CellPutS(vStartDateOfPackages,CubeName,vDepartmentCode,vActivity,vSectorClassification,'The start date of the package');
+
+CellPutS(vEndDateOfPackages,CubeName,vDepartmentCode,vActivity,vSectorClassification,'The end date of the package');
+
+CellPutS(vPackageNotes,CubeName,vDepartmentCode,vActivity,vSectorClassification,'package Notes');
+
+CellPutS(vPackageVersion,CubeName,vDepartmentCode,vActivity,vSectorClassification,'Package Version');
+
+575,6
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#CUBESETLOGCHANGES('GSC Pricing Category', OldCubeLogChanges);
+576,CubeAction=1511DataAction=1503CubeLogChanges=0
+930,0
+638,1
+804,0
+1217,0
+900,
+901,
+902,
+938,0
+937,
+936,
+935,
+934,
+932,0
+933,0
+903,
+906,
+929,
+907,
+908,
+904,0
+905,0
+909,0
+911,
+912,
+913,
+914,
+915,
+916,
+917,0
+918,1
+919,0
+920,50000
+921,""
+922,""
+923,0
+924,""
+925,""
+926,""
+927,""

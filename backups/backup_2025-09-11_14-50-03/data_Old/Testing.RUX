@@ -1,0 +1,10 @@
+﻿FORMAT==100
+#Region System
+FEEDSTRINGS;
+SKIPCHECK;
+#EndRegion
+['Consumption Tax'] = ['W/S Price'] * ['Consumption Tax %'];
+['Dealer Margin'] = (['MSRP']-['VAT']-['Consumption Tax']) * ['DM%'];
+
+['W/S Price'] = (['MSRP'] - ['MSRP']*['DM%'] + ['VAT']*['DM%'] - ['Panda Fund']) / (1 - ['Consumption Tax %']*['DM%']) ;
+

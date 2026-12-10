@@ -1,0 +1,3 @@
+﻿FORMAT==100
+SKIPCHECK;
+['Headcount']=N:if(!Department @= DB (' Staff','Actual',!year,!Employee,!Month,'Department'),1,0);

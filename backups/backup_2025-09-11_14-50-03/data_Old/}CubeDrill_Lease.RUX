@@ -1,0 +1,2 @@
+﻿FORMAT==100
+['Flag']=S:IF(DB('Lease',!Busunits,!company,!GL_Accounts,!tenure id,!year,!version,'Flag')@='Information','information',continue);

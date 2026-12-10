@@ -1,0 +1,7 @@
+﻿FORMAT==100
+['Unaction']=N:IF(['rate']>0 & ['rate']<=35,1,Continue);
+['Information']=N:IF(['rate']>60& ['rate']<=80,1,Continue);
+['flag']=S:if(['Unaction']=1 & ['Information']=1,'Information & Unaction',
+if(['Unaction']=1,'Unaction',IF(['Information']=1,'Information',STET)
+));
+

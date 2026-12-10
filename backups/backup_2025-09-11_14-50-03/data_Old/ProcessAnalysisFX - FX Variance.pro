@@ -1,0 +1,437 @@
+﻿601,100
+602,"ProcessAnalysisFX - FX Variance"
+562,"VIEW"
+586,"Opex Analysis Cube"
+585,"Opex Analysis Cube"
+564,
+565,"bYaz3eyyzVKNZUatVO9CD6Oy:vmn7\[M_7yC252VFb5bJ[aapdEFX9mnnt>7bo<s;lu9FTH=U@oFpABpGJPIDwVy><;mi23us_^FJ<ZlfEK>X<u0Y<JG[2L?H]7ZZvs=?CE7K[COOTmrd@9p\R\CqmNwBw5Lny<_NW=ohrghA=4LYC5meMWaCJ<pqw1k;iCscGB6KdO\"
+559,1
+928,0
+593,
+594,
+595,
+597,
+598,
+596,
+800,
+801,
+566,0
+567,","
+588,"."
+589,
+568,""""
+570,VE-Opex Analysis Cube-DataExtract
+571,
+569,0
+592,0
+599,1000
+560,4
+pVerSource
+pYear
+pCo
+pCurTo
+561,4
+2
+2
+2
+2
+590,4
+pVerSource,"Actuals"
+pYear,"2018"
+pCo,"All Companies"
+pCurTo,"USD"
+637,4
+pVerSource,"Input version to calculate FX Variance on"
+pYear,"Input Year"
+pCo,"Input Company"
+pCurTo,"Input Currency converting to"
+577,14
+Versions
+Currency
+Company
+vYr
+BusUnits
+GL_Accounts
+SubAccounts
+vSAS
+vAM
+vMon
+Value
+NVALUE
+SVALUE
+VALUE_IS_STRING
+578,14
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+1
+2
+1
+579,14
+1
+3
+2
+5
+8
+7
+6
+9
+10
+4
+11
+0
+0
+0
+580,14
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+581,14
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+582,11
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+VarType=32ColType=827
+603,0
+572,201
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#####Define Variables######
+#Define Cube
+CubeName = 'Opex Analysis Cube';
+
+#Set Cube Log Change
+OldCubeLogChanges = CUBEGETLOGCHANGES(CubeName);
+CUBESETLOGCHANGES(CubeName, 0);
+
+#Define View Name
+ViewNameFX =  'VE-' | CubeName | '-DataExtract' ;
+
+#Define Scale Element
+vSM = 'No Scale';
+
+
+########Cleanup and Create View & subsets####################
+#  Destroy previous views and subsets for forecast transfer
+ViewDestroy (CubeName, ViewNameFX);
+SubsetDestroy ('Versions', ViewNameFX);
+SubsetDestroy ('Company', ViewNameFX);
+SubsetDestroy ('Currency', ViewNameFX);
+SubsetDestroy ('Fiscal Months', ViewNameFX);
+SubsetDestroy ('Fiscal Years', ViewNameFX);
+SubsetDestroy ('SubAccounts', ViewNameFX);
+SubsetDestroy ('GL_Accounts', ViewNameFX);
+SubsetDestroy ('BusUnits', ViewNameFX);
+SubsetDestroy ('Scale Measure', ViewNameFX);
+SubsetDestroy ('Analysis Measures', ViewNameFX);
+
+# Create views and subsets for Export
+#Create Version
+SubsetCreate ('Versions', ViewNameFX);
+SubsetElementInsert ( 'Versions',  ViewNameFX, pVerSource, 1);
+
+#Create Company
+IF(pCo @= 'All Companies') ;
+    sMDX = '{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [Company] )} ) }, 0)}, ASC)}';
+ELSE;
+    sMDX = '{TM1FILTERBYPATTERN( {TM1SUBSETALL( [Company] )}, "' |  pCo | '")}';
+ENDIF;
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+
+#Create currency
+sMDX='{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [Currency] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+# create SubAccounts
+sMDX='{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [SubAccounts] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+
+#Create GL_Accounts
+sMDX = '{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [GL_Accounts] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+# create year
+SubsetCreate ('Fiscal Years', ViewNameFX);
+SubsetElementInsert ( 'Fiscal Years',  ViewNameFX, pYear, 1);
+
+#Create Months
+sMDX = '{TM1FILTERBYLEVEL( {TM1SUBSETALL( [Fiscal Months] )}, 0)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+#Create BusUnits
+sMDX = '{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [BusUnits] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+# create Scale Measure
+SubsetCreate ('Scale Measure', ViewNameFX);
+SubsetElementInsert ( 'Scale Measure',  ViewNameFX, vSM , 1);
+
+#Create Measure
+velement='FX Variance';
+SubsetCreate ('Analysis Measures', ViewNameFX);
+SubsetElementInsert ( 'Analysis Measures',  ViewNameFX, velement, 1);
+
+ViewCreate( CubeName, ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Versions', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Currency', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Company', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'SubAccounts', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'GL_Accounts', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Fiscal Years', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Fiscal Months', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'BusUnits', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Scale Measure', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Analysis Measures', ViewNameFX);
+
+ViewRowDimensionSet(CubeName, ViewNameFX,  'Versions', 1);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Currency', 2);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Company', 3);
+ViewRowDimensionSet(CubeName, ViewNameFX, 'Fiscal Years', 4);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'BusUnits', 5);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'GL_Accounts', 6);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'SubAccounts',7);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Scale Measure',8);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Analysis Measures',9);
+ViewRowDimensionSet(CubeName, ViewNameFX, 'Fiscal Months',10);
+
+
+ViewExtractSkipCalcsSet(CubeName, ViewNameFX, 0);
+ViewExtractSkipZeroesSet(CubeName, ViewNameFX, 1);
+ViewZeroOut(CubeName, ViewNameFX);
+
+
+#####Set Source View###############
+#  Destroy previous views and subsets for forecast transfer
+ViewDestroy (CubeName, ViewNameFX);
+SubsetDestroy ('Versions', ViewNameFX);
+SubsetDestroy ('Company', ViewNameFX);
+SubsetDestroy ('Currency', ViewNameFX);
+SubsetDestroy ('Fiscal Months', ViewNameFX);
+SubsetDestroy ('Fiscal Years', ViewNameFX);
+SubsetDestroy ('SubAccounts', ViewNameFX);
+SubsetDestroy ('GL_Accounts', ViewNameFX);
+SubsetDestroy ('BusUnits', ViewNameFX);
+SubsetDestroy ('Scale Measure', ViewNameFX);
+SubsetDestroy ('Analysis Measures', ViewNameFX);
+
+# Create views and subsets for Export
+#Create Version
+SubsetCreate ('Versions', ViewNameFX);
+SubsetElementInsert ( 'Versions',  ViewNameFX, pVerSource, 1);
+
+#Create Company
+IF(pCo @= 'All Companies') ;
+    sMDX = '{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [Company] )} ) }, 0)}, ASC)}';
+ELSE;
+    sMDX = '{TM1FILTERBYPATTERN( {TM1SUBSETALL( [Company] )}, "' |  pCo | '")}';
+ENDIF;
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+
+#Create currency
+sMDX='{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [Currency] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+# create SubAccounts
+sMDX='{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [SubAccounts] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+
+#Create GL_Accounts
+sMDX = '{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [GL_Accounts] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+# create year
+SubsetCreate ('Fiscal Years', ViewNameFX);
+SubsetElementInsert ( 'Fiscal Years',  ViewNameFX, pYear, 1);
+
+#Create Months
+sMDX = '{TM1FILTERBYLEVEL( {TM1SUBSETALL( [Fiscal Months] )}, 0)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+#Create BusUnits
+sMDX = '{TM1SORT( {TM1FILTERBYLEVEL( { HIERARCHIZE( {TM1SUBSETALL( [BusUnits] )} ) }, 0)}, ASC)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+# create Scale Measure
+SubsetCreate ('Scale Measure', ViewNameFX);
+SubsetElementInsert ( 'Scale Measure',  ViewNameFX, vSM , 1);
+
+#Create Measure
+sMDX = '{TM1FILTERBYLEVEL( {TM1SUBSETALL( [Analysis Measures] )}, 0)}';
+SubsetCreatebyMDX( ViewNameFX, sMDX);
+
+ViewCreate( CubeName, ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Versions', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Currency', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Company', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'SubAccounts', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'GL_Accounts', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Fiscal Years', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Fiscal Months', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'BusUnits', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Scale Measure', ViewNameFX);
+ViewSubsetAssign (CubeName, ViewNameFX, 'Analysis Measures', ViewNameFX);
+
+ViewRowDimensionSet(CubeName, ViewNameFX,  'Versions', 1);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Currency', 2);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Company', 3);
+ViewRowDimensionSet(CubeName, ViewNameFX, 'Fiscal Years', 4);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'BusUnits', 5);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'GL_Accounts', 6);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'SubAccounts',7);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Scale Measure',8);
+ViewRowDimensionSet (CubeName, ViewNameFX, 'Analysis Measures',9);
+ViewRowDimensionSet(CubeName, ViewNameFX, 'Fiscal Months',10);
+
+
+ViewExtractSkipCalcsSet(CubeName, ViewNameFX, 0);
+ViewExtractSkipZeroesSet(CubeName, ViewNameFX, 1);
+
+# Set new views as the datasource:
+    DatasourceNameForServer = CubeName;
+    DatasourceCubeView = ViewNameFX;
+573,3
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+574,32
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Validate element is set to convert
+IF ( Lower(ATTRS('Analysis Measures', vAM, 'CurrencyAdj' )) @<> 'yes' );
+ItemSkip;
+ENDIF;
+
+#Define Variables
+vCurFrom = ATTRS('Company', Company, 'Currency' );
+vEM = 'FX Variance' ;
+
+#Calculate FX Variance by calculating Total Amount - Restatement for converted values
+vOpexValue = CellGetN(CubeName, pVerSource, Company, pCurTo, vMon, vYr, SubAccounts, GL_Accounts, BusUnits, vSAS, 'Total Amount');
+vRestatementValue = CellGetN(CubeName, pVerSource, Company, pCurTo, vMon, vYr, SubAccounts, GL_Accounts, BusUnits, vSAS, 'Restatement');
+
+IF (vRestatementValue <> 0);
+vFXVar = vOpexValue - vRestatementValue;
+CellPutN (vFXVar, CubeName, pVerSource, Company , pCurTo, vMon, vYr, SubAccounts, GL_Accounts, BusUnits, vSAS, vEM);
+ENDIF;
+
+#testing output
+IF (1=0);
+vSysDTFile = DATE(now, 1);
+DataSourceAsciiQuoteCharacter = '';
+vLocation = '..\DataSources\Exports\';
+vFilename1 = 'TestOutput.csv';
+vFilename2 = 'ProcessFXCurElim' | vSysDTFile | '.csv';
+
+ASCIIOUTPUT(vLocation|vFilename2,'orgvalue', NumberToString(vOpexValue) ,'fxe' , NumberToString(vFXVar),  pVerSource, Company,'convfrom', vCurFrom,  'convto', pCurTo, vMon, vYr, SubAccounts, GL_Accounts, BusUnits, vSAS, vAM);
+ENDIF;
+575,22
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Set Cube Log Changes
+CUBESETLOGCHANGES(CubeName, OldCubeLogChanges);
+CUBESETLOGCHANGES(CubeName, 1);
+
+
+#  Destroy previous views and subsets for forecast transfer (in case they currently exist)
+ViewDestroy (CubeName, ViewNameFX);
+SubsetDestroy ('Versions', ViewNameFX);
+SubsetDestroy ('Company', ViewNameFX);
+SubsetDestroy ('Currency', ViewNameFX);
+SubsetDestroy ('Fiscal Months', ViewNameFX);
+SubsetDestroy ('Fiscal Years', ViewNameFX);
+SubsetDestroy ('SubAccounts', ViewNameFX);
+SubsetDestroy ('GL_Accounts', ViewNameFX);
+SubsetDestroy ('BusUnits', ViewNameFX);
+SubsetDestroy ('Scale Measure', ViewNameFX);
+SubsetDestroy ('Analysis Measures', ViewNameFX);
+
+576,CubeAction=1511DataAction=1503CubeLogChanges=0
+930,0
+638,1
+804,0
+1217,1
+900,
+901,
+902,
+938,0
+937,
+936,
+935,
+934,
+932,0
+933,0
+903,
+906,
+929,
+907,
+908,
+904,0
+905,0
+909,0
+911,
+912,
+913,
+914,
+915,
+916,
+917,0
+918,1
+919,0
+920,50000
+921,""
+922,""
+923,0
+924,""
+925,""
+926,""
+927,""

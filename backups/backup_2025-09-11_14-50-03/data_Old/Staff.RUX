@@ -1,0 +1,7 @@
+﻿FORMAT==100
+SKIPCHECK;
+
+FEEDERS;
+['Actual','Department']=>
+DB('HR',!version,!year,!Employee,!Month,
+	DB('Staff','Actual',!year,!Employee,!Month,'Department'),'Headcount');

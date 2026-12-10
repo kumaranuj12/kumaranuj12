@@ -1,0 +1,3 @@
+﻿FORMAT==100
+['Flag']=S:IF(DB('Lease Rate','All Events Names',!tenure id,'Budget','flag')@<>'',DB('Lease Rate','All Events Names',!tenure id,'Budget','flag'),STET);
+
